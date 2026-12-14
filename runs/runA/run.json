@@ -1,0 +1,28 @@
+{
+  "name": "runA",
+  "tools": "local",
+  "judge_mode": "after",
+  "max_attempts": 1,
+  "task": "Make the tests pass.",
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "price_input_per_mtok": 0.15,
+  "price_output_per_mtok": 0.6,
+  "limits": {
+    "max_steps": 15,
+    "max_tokens": 150000
+  },
+  "notes_at_start": "",
+  "git_commit": "dd6f7d3",
+  "python": "3.12.12",
+  "started": "2026-12-14T02:23:34+00:00",
+  "result": {
+    "passed": false,
+    "attempts": 1,
+    "statuses": [
+      "done"
+    ],
+    "lessons": []
+  },
+  "finished": "2026-12-14T02:26:40+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "runB",
+  "tools": "mcp",
+  "judge_mode": "reflexion",
+  "max_attempts": 2,
+  "task": "Make the tests pass.",
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "price_input_per_mtok": 0.15,
+  "price_output_per_mtok": 0.6,
+  "limits": {
+    "max_steps": 15,
+    "max_tokens": 150000
+  },
+  "notes_at_start": "",
+  "git_commit": "dd6f7d3",
+  "python": "3.12.12",
+  "started": "2026-12-14T02:28:02+00:00",
+  "result": {
+    "passed": true,
+    "attempts": 2,
+    "statuses": [
+      "done",
+      "done"
+    ],
+    "lessons": [
+      "The attempt failed because the agent only made the visible tests pass and did not implement the hidden requirement that an expired discount code must be rejected by raising `ValueError` after its last valid day. The next attempt should consult the spec and implement all discount rules, including date-based expiration checks, rather than tailoring the fix only to the visible tests."
+    ]
+  },
+  "finished": "2026-12-14T02:29:52+00:00"
+}
