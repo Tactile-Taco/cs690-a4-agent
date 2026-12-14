@@ -48,3 +48,21 @@ changed:   wrote "copy it without the line numbers" into the read_file and edit_
 ```
 
 ## My entries
+
+## Entry 1
+artifact:  work/.env (mode 600, gitignored), at commit 3c23dd9; no code changed.
+           Provider openai through the Bifrost router, model opencode-go/deepseek-v4.1-flash,
+           $0.15 per million input tokens and $0.60 per million output tokens
+tool:      omp (agent), 2026-12-13
+prompts:   prompts/00-setup.md
+review:    I checked the six .env lines myself, saw the fixture/judge hash match, and
+           confirmed the ping asked for the ping tool; I accepted the router's list prices
+           as estimates.
+checks:    python -m agent check-setup: All checks passed, exit 0; fixture/judge hash
+           8aaab9373de615a5; .env resolves to provider openai, model
+           opencode-go/deepseek-v4.1-flash; prices $0.15 in / $0.6 out per Mtok;
+           tool calling works (ping, 294 in / 31 out)
+evidence:  HANDOUT.md, Part 0
+risk:      opencode-go is a subscription behind a Bifrost router, so the prices are that
+           route's list prices: summary's cost is an estimate, not a bill. The virtual key
+           expires 2026-12-15.
