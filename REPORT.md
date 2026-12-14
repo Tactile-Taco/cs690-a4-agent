@@ -2,6 +2,7 @@
 
 Name: Luke Hill
 Commit graded: graded
+(`graded` is the tag on the final pushed commit; `git rev-parse graded` gives its SHA.)
 
 Answer from your own traces. Give step numbers as `attempt 1, step 4`. Keep to the word
 limits; a short answer with the right evidence earns full points.
