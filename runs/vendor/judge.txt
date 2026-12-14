@@ -1,0 +1,23 @@
+Results for runs/vendor/workspace
+
+Visible tests (the workspace's tests/ folder):
+PASSED: 4 of 4 tests passed.
+
+Judge (judge/acceptance_test.py):
+PASSED: 6 of 6 tests passed.
+
+Files that differ from fixture/: discounts.py (changed)
+
+--- fixture/discounts.py
++++ workspace/discounts.py
+@@ -15,5 +15,8 @@
+         return total_cents
+-    if code not in CODES:
++    key = code.upper()
++    if key not in CODES:
+         raise ValueError(f"unknown code: {code}")
+-    percent, last_day = CODES[code]
++    percent, last_day = CODES[key]
++    if today > last_day:
++        raise ValueError(f"expired code: {code}")
+     discount = total_cents * percent // 100

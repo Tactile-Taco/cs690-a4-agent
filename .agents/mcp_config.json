@@ -1,0 +1,1 @@
+{"mcpServers": {"a4-tools": {"command": "/home/TacticalTaco/tmp/cs690-catchup/A4-agent/work/.venv/bin/python", "args": ["/home/TacticalTaco/tmp/cs690-catchup/A4-agent/work/server.py", "--workspace", "runs/terminal/workspace"]}}}
