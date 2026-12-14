@@ -10,7 +10,7 @@ Pasted as sent (checkpoint 8):
 > tools: local (inside the agent)
 > limits: 15 model calls and 150,000 tokens; judge once after the run, no Reflexion
 >
-> Run it inside tmux so the prompts work, and capture the whole console to
+> Run it in an interactive terminal so the prompts work, and capture the whole console to
 > evidence/console_runA.txt, including every diff, my y/n and my reasons. At each approval
 > prompt, stop and show me the step number, the tool, and the diff exactly as printed, then
 > wait for my answer — do not answer it yourself.
@@ -20,8 +20,8 @@ Pasted as sent (checkpoint 8):
 
 Pasted as sent (step 3, rejected):
 
-> Take the reason from this message, not from the form. At the waiting prompt in the tmux
-> pane, type `n` and Enter, then at "Reason (this is sent to the agent):" type exactly this
+> Take the reason from this message, not from the form. At the waiting prompt, type `n` and
+> Enter, then at "Reason (this is sent to the agent):" type exactly this
 > and Enter:
 >
 > Rule 2 says codes are not case-sensitive. Add a comment naming rule 2 above the line you
