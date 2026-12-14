@@ -71,10 +71,10 @@ steer the model (prompt injection), and its process can read anything it can rea
 
 The reviewer reported all five rules followed — lines 14-15 empty code, 16 upper-casing,
 17-18 unknown code, 19-21 expiry, 22-23 floor — plus four non-violating edge cases (padded
-codes, non-string code, negative totals, boundary dates). The judge also passed 6 of 6, so
-the reviewer neither caught anything the judge missed nor missed a rule the judge checks.
-Read-only was a request: the agy file has only name and description, no tools line, so
-nothing but its instructions stopped it editing, and the transcript shows it edited
+codes, out-of-contract inputs, negative totals, boundary dates). The judge also passed 6 of
+6, so the reviewer neither caught anything the judge missed nor missed a rule the judge
+checks. Read-only was a request: the agy header has only name and description, no tools
+line, so nothing but its instructions stopped it editing, and the review says it edited
 nothing.
 
 ## 8. Your agent and a vendor's agent (at most 120 words)

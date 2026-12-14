@@ -55,7 +55,7 @@ artifact:  work/.env (mode 600, gitignored), at commit 3c23dd9; no code changed.
            $0.15 per million input tokens and $0.60 per million output tokens
 tool:      omp (agent), 2026-12-13
 prompts:   prompts/00-setup.md
-review:    I checked the six .env lines myself, saw the fixture/judge hash match, and
+review:    I checked the seven .env lines myself, saw the fixture/judge hash match, and
            confirmed the ping asked for the ping tool; I accepted the router's list prices
            as estimates.
 checks:    python -m agent check-setup: All checks passed, exit 0; fixture/judge hash
@@ -161,7 +161,7 @@ changed:   approved the case-only fix and let the lesson carry attempt 2 to the 
 ## Entry 7
 artifact:  .agents/agents/fixer/agent.md, evidence/fixer.md, runs/vendor/judge.txt at
            commit e9f4f62
-tool:      Antigravity CLI 1.5.30, model Gemini 4 Hydrogen (High), 2026-12-13
+tool:      agy (Antigravity CLI 1.5.30), 2026-12-13
 prompts:   prompts/06-vendor.md — MCP registration, "Make the tests pass in
            runs/vendor/workspace.", the reviewer prompt, and the terminal prompt
 review:    I approved eight MCP calls one at a time after reading the inputs: list_files,
@@ -180,8 +180,8 @@ risk:      agy ignores .agents/mcp_config.json and reads its user registry, so I
 ## Entry 8
 artifact:  evidence/terminal_mcp.md, evidence/review.md,
            .agents/agents/reviewer/agent.md
-tool:      Antigravity CLI 1.5.30, model Gemini 4 Hydrogen (High), 2026-12-13
-prompts:   prompts/06-vendor.md (same session; the terminal and reviewer prompts are
+tool:      agy (Antigravity CLI 1.5.30), 2026-12-13
+prompts:   prompts/06-vendor.md (the terminal and reviewer prompts are
            quoted there)
 review:    I approved run_tests (no inputs) and read_file {"path":"discounts.py"} after
            reading each. The answer blamed the un-normalised lookup at line 16, which the
