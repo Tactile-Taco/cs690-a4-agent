@@ -65,7 +65,14 @@ def workspace() -> Path:
 #         ToolFailure(f"{path} is outside the project folder. Use a path inside it, such as discounts.py.")
 #   - The workspace folder itself counts as inside.
 def safe_path(path: str) -> Path:
-    raise NotImplementedError("Part 1: write safe_path in agent/tools.py")
+    p = Path(path)
+    root = workspace().resolve()
+    if p.is_absolute():
+        raise ToolFailure(f"{path} is outside the project folder. Use a path inside it, such as discounts.py.")
+    target = (root / p).resolve()
+    if target != root and root not in target.parents:
+        raise ToolFailure(f"{path} is outside the project folder. Use a path inside it, such as discounts.py.")
+    return target
 
 
 def list_files() -> str:
@@ -93,8 +100,31 @@ def list_files() -> str:
 #         and, only if lines remain after `end`, a last line
 #                                 f"(more below: call read_file with start={end + 1})"
 def read_file(path: str, start: int = 1, limit: int = 80) -> str:
-    """TODO(Part 1): write this tool's description for the model. See HANDOUT.md, Part 1."""
-    raise NotImplementedError("Part 1: write read_file in agent/tools.py")
+    """Read part of one text file, with line numbers, so you can see the code before you change it.
+
+    `path` is the file, relative to the project folder, as list_files prints it. `start` is
+    the first line to show (1-based, default 1) and `limit` is how many lines to return
+    (default 80, never more than 200). Returns a header naming the file and the range, then
+    one numbered line per file line, then a hint with the next `start` when more lines
+    remain. Errors say whether the path is outside the project, not a file, or past the end.
+    """
+    target = safe_path(path)
+    if not target.is_file():
+        raise ToolFailure(f"{path} is not a file in the project. Call list_files to see the files.")
+    if start < 1 or limit < 1:
+        raise ToolFailure("start and limit must be 1 or more.")
+    lines = target.read_text(encoding="utf-8").splitlines()
+    if not lines:
+        return f"{path} is empty."
+    n = len(lines)
+    if start > n:
+        raise ToolFailure(f"{path} has only {n} lines. Use a start between 1 and {n}.")
+    end = min(start + min(limit, READ_LIMIT_MAX) - 1, n)
+    rows = [f"{path}, lines {start} to {end} of {n}"]
+    rows += [f"{number:>4}: {lines[number - 1]}" for number in range(start, end + 1)]
+    if end < n:
+        rows.append(f"(more below: call read_file with start={end + 1})")
+    return "\n".join(rows)
 
 
 # edit_file(path, old_text, new_text) replaces old_text with new_text, once, in one file.
@@ -110,8 +140,33 @@ def read_file(path: str, start: int = 1, limit: int = 80) -> str:
 #     return f"Edited {path}: replaced 1 match."
 #   - Change nothing in the file when you raise.
 def edit_file(path: str, old_text: str, new_text: str) -> str:
-    """TODO(Part 1): write this tool's description for the model. See HANDOUT.md, Part 1."""
-    raise NotImplementedError("Part 1: write edit_file in agent/tools.py")
+    """Replace one exact piece of text in one file: `path` is the file, `old_text` is the exact
+    text to replace (copied from read_file without the line numbers), and `new_text` is what
+    to put there. `old_text` must appear exactly once, so include the surrounding lines when
+    it is ambiguous. Returns one confirmation line. A person sees the diff and approves it
+    first; a rejection comes back with their reason and the file is left unchanged.
+    """
+    target = safe_path(path)
+    if not target.is_file():
+        raise ToolFailure(f"{path} is not a file in the project. Call list_files to see the files.")
+    if old_text == "":
+        raise ToolFailure(
+            "old_text is empty. Copy the exact lines you want to replace from read_file, without the line numbers."
+        )
+    text = target.read_text(encoding="utf-8")
+    count = text.count(old_text)
+    if count == 0:
+        raise ToolFailure(
+            f"old_text appears 0 times in {path}. Read the file again with read_file and copy the exact "
+            "text, including its spaces, without the line numbers."
+        )
+    if count >= 2:
+        raise ToolFailure(
+            f"old_text appears {count} times in {path}. Include more of the surrounding lines so that it "
+            "appears exactly once."
+        )
+    target.write_text(text.replace(old_text, new_text, 1), encoding="utf-8", newline="\n")
+    return f"Edited {path}: replaced 1 match."
 
 
 # format_report(report) turns a TestReport (agent/testrunner.py) into short text.
@@ -124,7 +179,15 @@ def edit_file(path: str, old_text: str, new_text: str) -> str:
 #   - Never include anything else: no timings, no tracebacks, no passing tests.
 #     (The stop rule in Part 2 compares two outputs, so the same result must give the same text.)
 def format_report(report: TestReport) -> str:
-    raise NotImplementedError("Part 1: write format_report in agent/tools.py")
+    if not report.problems:
+        return f"PASSED: {report.total} of {report.total} tests passed."
+    problems = report.problems[:MAX_PROBLEM_LINES]
+    rows = [f"FAILED: {len(report.problems)} of {report.total} tests did not pass."]
+    rows += [f"{p.kind} {p.name}: {p.message}" for p in problems]
+    left = len(report.problems) - len(problems)
+    if left:
+        rows.append(f"({left} more not shown)")
+    return "\n".join(rows)
 
 
 # run_tests() runs the unit tests in the workspace's tests/ folder.
@@ -135,8 +198,18 @@ def format_report(report: TestReport) -> str:
 #   - Otherwise return format_report(report). Failing tests are not a tool failure: the
 #     tool worked, and its output says which tests failed.
 def run_tests() -> str:
-    """TODO(Part 1): write this tool's description for the model. See HANDOUT.md, Part 1."""
-    raise NotImplementedError("Part 1: write run_tests in agent/tools.py")
+    """Run the project's unit tests in its tests/ folder and return a short summary: PASSED with
+    a count, or FAILED with up to 10 problem lines, each naming the failure kind, the test and
+    its message. Takes no inputs; timings and tracebacks are left out, and failing tests are a
+    normal result, not a tool error. It stops after 20 seconds and says so.
+    """
+    report = run_unittests(workspace(), timeout=TEST_TIMEOUT_SECONDS)
+    if report.timed_out:
+        raise ToolFailure(
+            f"The tests did not finish within {TEST_TIMEOUT_SECONDS} seconds. The last edit may "
+            "have caused an endless loop; read the code you changed."
+        )
+    return format_report(report)
 
 
 # The tools the agent offers, in this order. Do not rename them.
